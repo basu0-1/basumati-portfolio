@@ -10,7 +10,7 @@
 - **Build Tool**: Vite (`react-ts` template)
 - **Styling**: Tailwind CSS (`tailwindcss@4.3.5` + `@tailwindcss/vite@4.3.5`) with centralized CSS custom properties
 - **Icons**: Lucide Icons (`lucide-react@1.91.0`) for UI icons, plus `src/components/SocialIcons.tsx` (`GitHubIcon`, `LinkedInIcon`) because `lucide-react` v1.x removed brand icons.
-- **Hosting / VCS Targets**: Git, GitHub, Vercel (deployment only after explicit approval)
+- **Hosting / VCS Targets**: Git (`main` branch), GitHub (`https://github.com/basu0-1/basumati-portfolio.git`), Vercel (deployment only after explicit approval). `.gitignore` excludes `node_modules`, `dist`, `.env`, and `.env.*` (`!.env.example`).
 
 ## 2. Design & UX Decisions
 

@@ -4,6 +4,24 @@ All approved filesystem and configuration changes are recorded here chronologica
 
 ---
 
+## [Git & GitHub] — 2026-12-13 (Repository Initialization & Push)
+
+### Modified
+- `.gitignore` — Added `.env` and `.env.*` (`!.env.example`) exclusion rules alongside `node_modules`, `dist`, and `*.local`.
+- `PROJECT_STATUS.md`, `DECISIONS.md`, `CHANGELOG.md` — Recorded verified Git initialization, commit, and GitHub push.
+
+### Git Operations Executed
+- `git init -b main`
+- `git remote add origin https://github.com/basu0-1/basumati-portfolio.git`
+- `git add .` (58 files staged; `node_modules/`, `dist/`, and secrets excluded)
+- `git commit -m "feat: complete Basumati Pradhan portfolio website"` → commit `dfc82dcd9f7caf011805d1737fe44cadfb3d783c`
+- `git push -u origin main` → pushed `main -> main` cleanly
+
+### Verified
+- `git ls-remote origin` confirmed `refs/heads/main` is at `dfc82dcd9f7caf011805d1737fe44cadfb3d783c`.
+
+---
+
 ## [Phase 4.2] — 2026-12-13 (Approved Phase 4: Resume & Project Integration)
 
 ### Added
