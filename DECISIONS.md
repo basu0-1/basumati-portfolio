@@ -1,6 +1,6 @@
 # ARCHITECTURAL & DESIGN DECISIONS — Basumati Pradhan Portfolio
 
-**Last Updated**: 2026-12-13
+**Last Updated**: 2026-12-14
 
 ---
 
@@ -26,7 +26,9 @@
     - `--text: #f8fafc`
   - Complementary high-contrast Light theme variables (`#f8fafc` background, `#ffffff` surface, `#7c3aed` primary, `#0284c7` accent, `#0f172a` text) mapped to Tailwind v4 `@theme inline` tokens in `src/index.css`.
 - **Responsive Design**: Desktop and mobile layouts with sticky navigation and mobile menu support.
-- **Certification Gallery**: Dedicated section supporting certificate images, PDF previews, issuing organizations, issue dates, credential IDs, and verification links.
+- **Certification Gallery**: Dedicated filterable section (`All Certifications`, `AI & Data Science`, `Cloud & Core CS`, `Hackathons & Events`, `Business & Ethics`) supporting certificate images, PDF previews, issuing organizations, issue dates, credential IDs (omitted when absent), `Active` / `Expired` status badges, and verification links.
+- **Skills Section**: Centralized in `src/data/skills.ts` and organized into `Industry Knowledge`, `Tools & Technologies`, and `Interpersonal Skills` with `All` and category filter tabs (`75` unique deduplicated skills, no endorsement counts).
+- **Projects Section**: Centralized in `src/data/projects.ts` (`6` projects) with optional `duration`, `association`, `contributors`, and `description`, gracefully hiding missing screenshots, repository links, and demo links.
 - **Contact Section**: Display email (`basumatipradhan06@gmail.com`) and social links (GitHub, LinkedIn) initially—no contact form in the initial build.
 
 ## 3. Data & Code Architecture Decisions

@@ -1,4 +1,4 @@
-import { ExternalLink, FolderGit2 } from 'lucide-react';
+import { Building2, Calendar, ExternalLink, FolderGit2, Users } from 'lucide-react';
 import { hasValue } from '../data';
 import type { ProjectItem } from '../types/portfolio';
 import { GitHubIcon } from './SocialIcons';
@@ -9,9 +9,19 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project }: ProjectCardProps) {
   const hasImage = hasValue(project.image);
+  const hasDescription = hasValue(project.description);
+  const hasDuration = hasValue(project.duration);
+  const hasAssociation = hasValue(project.association);
+  const hasContributors = (project.contributors?.length ?? 0) > 0;
   const hasGithub = hasValue(project.github);
   const hasDemo = hasValue(project.demo);
   const hasLinks = hasGithub || hasDemo;
+
+  const showSubtitle =
+    hasValue(project.subtitle) &&
+    (!hasDescription ||
+      project.subtitle.trim().replace(/\.+$/, '').toLowerCase() !==
+        (project.description ?? '').trim().replace(/\.+$/, '').toLowerCase());
 
   return (
     <article className="portfolio-card group flex h-full flex-col overflow-hidden rounded-2xl transition-transform duration-200 hover:-translate-y-1 hover:border-primary/50">
@@ -38,13 +48,30 @@ export function ProjectCard({ project }: ProjectCardProps) {
       <div className="flex flex-1 flex-col p-6">
         <h3 className="text-lg font-bold tracking-tight text-text">{project.title}</h3>
 
-        {hasValue(project.subtitle) &&
-        project.subtitle.trim().replace(/\.+$/, '').toLowerCase() !==
-          project.description.trim().replace(/\.+$/, '').toLowerCase() ? (
+        {showSubtitle ? (
           <p className="mt-1 text-xs font-medium text-accent">{project.subtitle}</p>
         ) : null}
 
-        <p className="mt-3 text-sm leading-relaxed text-text-muted">{project.description}</p>
+        {hasDuration || hasAssociation ? (
+          <div className="mt-2.5 space-y-1 text-xs text-text-muted">
+            {hasDuration ? (
+              <p className="inline-flex items-center gap-1.5 font-mono">
+                <Calendar className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
+                <span>{project.duration}</span>
+              </p>
+            ) : null}
+            {hasAssociation ? (
+              <p className="flex items-start gap-1.5">
+                <Building2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
+                <span>Associated with {project.association}</span>
+              </p>
+            ) : null}
+          </div>
+        ) : null}
+
+        {hasDescription ? (
+          <p className="mt-3 text-sm leading-relaxed text-text-muted">{project.description}</p>
+        ) : null}
 
         {project.features.length > 0 ? (
           <ul className="mt-4 space-y-1.5 text-xs leading-relaxed text-text-muted">
@@ -55,6 +82,18 @@ export function ProjectCard({ project }: ProjectCardProps) {
               </li>
             ))}
           </ul>
+        ) : null}
+
+        {hasContributors ? (
+          <p className="mt-4 inline-flex items-center gap-1.5 text-xs text-text-muted">
+            <Users className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
+            <span>
+              Contributor{(project.contributors?.length ?? 0) > 1 ? 's' : ''}:{' '}
+              <span className="font-medium text-text">
+                {project.contributors?.join(', ')}
+              </span>
+            </span>
+          </p>
         ) : null}
 
         {project.technologies.length > 0 ? (

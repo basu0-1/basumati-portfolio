@@ -4,6 +4,40 @@ All approved filesystem and configuration changes are recorded here chronologica
 
 ---
 
+## [Projects & Skills Expansion] — 2026-12-14 (Approved LinkedIn Projects & Skills Expansion)
+
+### Modified
+- `src/types/portfolio.ts` — Added `SkillCategoryName` and optional `duration`, `association`, `contributors`, and optional `description` on `ProjectItem`.
+- `src/data/projects.ts` — Updated `EduShield AI` with duration (`May 2026 – Present`), NIT Jamshedpur association, and full description; preserved `ModelMatch AI` and `Sentiment Analysis`; added `Road Accident Analysis`, `Course Generator (CourseBot)`, and `Voice-to-Scripts Notes for Script Writing` using supplied details only.
+- `src/components/ProjectCard.tsx` — Added conditional rendering for `duration`, `association`, `contributors`, and optional `description`.
+- `src/data/skills.ts` — Reorganized into `Industry Knowledge` (`33`), `Tools & Technologies` (`34`), and `Interpersonal Skills` (`8`) (`75` unique skills, zero duplicates).
+- `src/sections/SkillsSection.tsx` — Added category filters (`All`, `Industry Knowledge`, `Tools & Technologies`, `Interpersonal Skills`) with counts and responsive tag layout.
+- `PROJECT_STATUS.md`, `DECISIONS.md`, `CHANGELOG.md` — Recorded Projects & Skills expansion and verification results.
+
+### Verified
+- `npm run lint` (`oxlint`) — 0 warnings, 0 errors across 30 files.
+- `npm run build` (`tsc -b && vite build`) — Exit code `0`, built `dist/` in `2.37s`.
+- Full `App` Vite SSR & `vite preview` HTTP checks — Confirmed `6` projects, `3` GitHub links, `0` demo links, `75` unique skills across `3` categories, `22` certifications, and HTTP `200` on `/`, resume PDF, and all 3 certificate PDFs.
+
+---
+
+## [Certifications Expansion] — 2026-12-14 (Approved Certification Gallery Expansion)
+
+### Modified
+- `src/types/portfolio.ts` — Added `CertificationCategory` and `category`, `status`, `isExpired` fields to `CertificationItem`.
+- `src/data/certifications.ts` — Preserved all 3 existing PDF-backed entries and IBM URLs, updated Cisco `Data Analytics Essentials` with `credentialId: '068defb0-d7af-4b19-9b28-cda5926e25f2'`, and added 19 new LinkedIn certifications (`22` total), omitting `credentialId` on `AI/ML for Geodata Analysis`.
+- `src/sections/CertificationsSection.tsx` — Added category filters (`All Certifications`, `AI & Data Science`, `Cloud & Core CS`, `Hackathons & Events`, `Business & Ethics`), status badges (`Active` / `Expired`), exact Credential ID display, and conditional `Preview` / `Verify` controls.
+- `src/components/CertificateModal.tsx` — Added `status` badge display in modal metadata header.
+- `src/styles/theme.css` — Added theme-aware `.badge-status-active` and `.badge-status-expired` styles for Dark and Light modes.
+- `PROJECT_STATUS.md`, `DECISIONS.md`, `CHANGELOG.md` — Recorded certification gallery expansion and verification results.
+
+### Verified
+- `npm run lint` (`oxlint`) — 0 warnings, 0 errors across 30 files.
+- `npm run build` (`tsc -b && vite build`) — Exit code `0`, built `dist/` in `1.28s`.
+- Vite SSR markup & `vite preview` HTTP checks — Confirmed `22` cards (`11` AI & Data Science, `5` Cloud & Core CS, `4` Business & Ethics, `2` Hackathons & Events), `6` Expired badges, `3` Preview buttons, `2` Verify links, omitted Geodata Credential ID, and HTTP `200` on `/` and all 3 `/certificates/*.pdf` files.
+
+---
+
 ## [Git & GitHub] — 2026-12-13 (Repository Initialization & Push)
 
 ### Modified

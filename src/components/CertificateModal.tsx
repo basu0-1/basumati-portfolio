@@ -74,12 +74,23 @@ export function CertificateModal({ certification, onClose }: CertificateModalPro
             <h3 id="certificate-modal-title" className="mt-1 text-lg font-bold text-text">
               {certification.title}
             </h3>
-            <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-text-muted">
+            <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-text-muted">
               {hasValue(certification.issueDate) ? (
                 <span>Issued: {certification.issueDate}</span>
               ) : null}
               {hasValue(certification.credentialId) ? (
-                <span>Credential ID: {certification.credentialId}</span>
+                <span className="break-all font-mono">
+                  Credential ID: {certification.credentialId}
+                </span>
+              ) : null}
+              {hasValue(certification.status) ? (
+                <span
+                  className={`rounded-md px-2 py-0.5 text-[11px] font-semibold ${
+                    certification.isExpired ? 'badge-status-expired' : 'badge-status-active'
+                  }`}
+                >
+                  {certification.status}
+                </span>
               ) : null}
             </div>
           </div>

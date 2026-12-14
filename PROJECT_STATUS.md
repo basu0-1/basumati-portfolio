@@ -1,8 +1,8 @@
 # PROJECT STATUS — Basumati Pradhan Portfolio
 
-**Last Updated**: 2026-12-13  
+**Last Updated**: 2026-12-14  
 **Project Directory**: `C:\Users\Admin\.gemini\antigravity\scratch\basumati-portfolio`  
-**Current Phase**: Git Repository Initialized & Pushed to GitHub — Ready for Deployment Approval
+**Current Phase**: Certifications, Projects & Skills Expanded — Committing & Pushing to GitHub
 
 ---
 
@@ -14,30 +14,31 @@
 - **Phase 3 — UI Components & Sections**:
   - Reusable components (`src/components/`): `Navbar.tsx`, `ThemeToggle.tsx`, `SectionHeader.tsx`, `ProjectCard.tsx`, `CertificateModal.tsx`, `SocialIcons.tsx`, `Footer.tsx`.
   - Portfolio sections (`src/sections/`): `HeroSection.tsx`, `AboutSection.tsx`, `EducationSection.tsx`, `SkillsSection.tsx`, `ExperienceSection.tsx`, `ProjectsSection.tsx`, `CertificationsSection.tsx`, `AchievementsSection.tsx`, `ContactSection.tsx`.
-  - Browser inspection on `http://localhost:5173` (`1440x900` desktop & `390x844` mobile): 0 console errors, 0 horizontal overflow, Dark/Light toggle + `localStorage` persistence, and mobile drawer open/close.
-- **Phase 5 — Documentation & Final Verification**:
+- **Phase 4 & 5 — Documentation & Asset Integration**:
   - Created [DOCUMENTATION.md](DOCUMENTATION.md) and updated [README.md](README.md).
-- **Phase 4 — User Assets & Content Integration (Completed)**:
-  - Integrated all 3 certificate PDFs in `public/certificates/`, resume PDF at `public/resume/Basumati-Pradhan-Resume.pdf`, and resume-verified project descriptions, technologies, features, and GitHub URLs in `src/data/projects.ts`.
-  - Verified `npm run lint` (0 warnings, 0 errors), `npm run build` (`dist/` built in `627ms`), PDF HTTP `200` routes, `CertificateModal` preview, and Resume CTAs.
-- **Git Initialization & GitHub Push (Completed)**:
-  - Inspected workspace (confirmed no `.git`, no `.env`/secret files, and `node_modules/` + `dist/` excluded).
-  - Hardened `.gitignore` with `.env` and `.env.*` (`!.env.example`).
-  - Initialized Git on branch `main`, configured remote `origin` (`https://github.com/basu0-1/basumati-portfolio.git`), staged `58` project files, committed (`dfc82dcd9f7caf011805d1737fe44cadfb3d783c`: `feat: complete Basumati Pradhan portfolio website`), and pushed to `origin/main`.
-  - Verified remote `refs/heads/main` matches `HEAD` (`dfc82dcd9f7caf011805d1737fe44cadfb3d783c`).
+  - Integrated 3 certificate PDFs in `public/certificates/`, resume PDF at `public/resume/Basumati-Pradhan-Resume.pdf`, and initial project GitHub URLs.
+- **Git Initialization & Initial Push (Completed)**:
+  - Initialized Git on `main`, committed (`dfc82dc`, `be9723a`), and pushed to `https://github.com/basu0-1/basumati-portfolio.git`.
+- **Certification Gallery Expansion (Completed)**:
+  - Preserved all 3 PDF-backed entries and IBM URLs, updated Cisco with `credentialId: '068defb0-d7af-4b19-9b28-cda5926e25f2'`, added 19 LinkedIn certifications (`22` total), omitted `credentialId` on `AI/ML for Geodata Analysis`, marked 6 expired certificates accurately, and added category filters (`All Certifications`, `AI & Data Science`, `Cloud & Core CS`, `Hackathons & Events`, `Business & Ethics`) + `Active`/`Expired` badges.
+- **Projects & Skills Expansion (Completed)**:
+  - Updated `ProjectItem` and `SkillCategory` in `src/types/portfolio.ts`.
+  - Updated `EduShield AI` in `src/data/projects.ts` with `duration: 'May 2026 – Present'`, `association: 'National Institute of Technology Jamshedpur'`, and full description while preserving verified features/technologies/GitHub URL; preserved `ModelMatch AI` and `Sentiment Analysis`; added `Road Accident Analysis`, `Course Generator (CourseBot)`, and `Voice-to-Scripts Notes for Script Writing` strictly from provided details.
+  - Updated `src/components/ProjectCard.tsx` to display `duration`, `association`, and `contributors` cleanly and omit empty descriptions/links/images.
+  - Reorganized `src/data/skills.ts` into `Industry Knowledge` (`33`), `Tools & Technologies` (`34`), and `Interpersonal Skills` (`8`) — `75` unique skills with zero duplicates and no fabricated endorsement counts.
+  - Updated `src/sections/SkillsSection.tsx` with category filters (`All`, `Industry Knowledge`, `Tools & Technologies`, `Interpersonal Skills`).
+  - Verified `npm run lint` (`0` warnings, `0` errors across `30` files), `npm run build` (`tsc -b && vite build`, built `dist/` in `2.37s`), full `App` SSR markup checks, and `vite preview` HTTP `200` checks across `/`, resume PDF, and all 3 certificate PDFs.
 
 ## 2. Pending Work
 
-1. **Deployment (Vercel)** *(Requires Explicit Approval)*:
-   - Connect `https://github.com/basu0-1/basumati-portfolio` to Vercel (`npm run build` / `dist/`) and verify the live deployed URL.
-2. **Optional Asset Additions** *(Whenever available)*:
-   - Project screenshots in `public/images/` and live demo URLs in `src/data/projects.ts`.
+1. **Missing Optional Assets** *(Whenever available)*:
+   - Certificate PDFs/images and verification URLs for the 19 newly added credentials (plus Cisco verification URL).
+   - Project screenshots (`public/images/`), live demo URLs, and GitHub URLs for `Road Accident Analysis`, `Course Generator (CourseBot)`, and `Voice-to-Scripts Notes for Script Writing`.
 
 ## 3. Errors / Blockers
 
-- **No errors** during Git initialization, commit, or GitHub push.
-- **Note**: `PROJECT_STATUS.md`, `DECISIONS.md`, and `CHANGELOG.md` were updated locally right after pushing `dfc82dc` to record the push verification details.
+- **No errors** in linting, TypeScript checks, production build, SSR markup checks, or `vite preview` asset checks.
 
-## 4. Next Proposed Action (Requires Explicit Approval)
+## 4. Next Proposed Action
 
-- Ready for your approval to proceed with **Deployment** (e.g., Vercel deployment of `basumati-portfolio`), or let me know if you want to push this post-push continuity log update first.
+- Push expansion commit to `origin/main` and verify Vercel production deployment triggered by GitHub.
